@@ -36,4 +36,8 @@ export class AppComponent {
       }
     });
   }
+
+  onAddToCart(product: any) {
+    console.log('Received Event: Product added to cart', product);
+  }
 }

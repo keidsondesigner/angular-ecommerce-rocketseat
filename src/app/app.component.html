@@ -1,6 +1,10 @@
 <app-header></app-header>
 
-<app-product-list></app-product-list>
+<app-product-list
+  [products]="products"
+  (emitAddToCart)="onAddToCart($event)"
+>
+</app-product-list>
 
 <app-cart-summary></app-cart-summary>
 

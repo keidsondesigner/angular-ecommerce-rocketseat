@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Product } from '../../interfaces/product.interface';
 
 @Component({
   selector: 'app-product-list',
@@ -7,11 +8,11 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
   styleUrl: './product-list.component.css',
 })
 export class ProductListComponent {
-  @Input() products: any[] = [];
+  @Input() products: Product[] = [];
 
-  @Output() emitAddToCart = new EventEmitter<any>();
+  @Output() emitAddToCart = new EventEmitter<Product>();
 
-  addToCart(product: any) {
+  addToCart(product: Product) {
     this.emitAddToCart.emit(product);
     console.log('Sending Event: Product added to cart', product);
   }

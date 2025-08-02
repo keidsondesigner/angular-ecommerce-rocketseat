@@ -4,6 +4,7 @@ import { ProductListComponent } from './components/product-list/product-list.com
 import { CartSummaryComponent } from './components/cart-summary/cart-summary.component';
 import { CartSidebarComponent } from './components/cart-sidebar/cart-sidebar.component';
 import { ProductsService } from './services/products.service';
+import { Product } from './interfaces/product.interface';
 
 @Component({
   selector: 'app-root',
@@ -17,7 +18,7 @@ import { ProductsService } from './services/products.service';
   styleUrl: './app.component.css',
 })
 export class AppComponent {
-  products: any[] = [];
+  products: Product[] = [];
 
   constructor(private _productsService: ProductsService) { }
 
@@ -27,9 +28,9 @@ export class AppComponent {
 
   getProducts() {
     this._productsService.getProducts().subscribe({
-      next: (data) => {
+      next: (data: Product[]) => {
         console.log('Products fetched successfully:', data);
-        this.products = data as any[];
+        this.products = data;
       },
       error: (error) => {
         console.error('Error fetching products:', error);
@@ -37,7 +38,7 @@ export class AppComponent {
     });
   }
 
-  onAddToCart(product: any) {
+  onAddToCart(product: Product) {
     console.log('Received Event: Product added to cart', product);
   }
 }

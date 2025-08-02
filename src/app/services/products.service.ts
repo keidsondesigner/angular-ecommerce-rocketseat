@@ -1,5 +1,6 @@
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
+import { Product } from "../interfaces/product.interface";
 
 @Injectable({ providedIn: 'root' })
 export class ProductsService {
@@ -8,7 +9,7 @@ export class ProductsService {
   constructor(private _httpClient: HttpClient) { }
 
   getProducts() {
-    return this._httpClient.get('https://fakestoreapi.com/products');
+    return this._httpClient.get<Product[]>('https://fakestoreapi.com/products');
   }
 
 }
